@@ -1,5 +1,7 @@
 # kata-database
 
+> Documentación central del proyecto: **[kata-documentation](https://github.com/1Nicolas8/kata-documentation)**
+
 Versionamiento del esquema PostgreSQL de la Plataforma de Evaluación Técnica. Las migraciones se ejecutan con [Flyway](https://documentation.red-gate.com/flyway), que registra en la tabla `flyway_schema_history` qué scripts se aplicaron en cada ambiente.
 
 ## Estructura
