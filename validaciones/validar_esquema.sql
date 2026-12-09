@@ -105,6 +105,15 @@ BEGIN
 EXCEPTION WHEN check_violation THEN NULL;
 END $$;
 
+-- Cada asignación guarda cuándo el candidato aceptó el aviso de grabación y el enlace a su grabación
+DO $$
+BEGIN
+    ASSERT (SELECT count(*) FROM information_schema.columns
+            WHERE table_name = 'asignaciones'
+              AND column_name IN ('fecha_aceptacion_grabacion', 'url_grabacion')) = 2,
+        'faltan las columnas de grabación en asignaciones';
+END $$;
+
 \echo 'Validaciones del esquema: OK'
 
 ROLLBACK;
