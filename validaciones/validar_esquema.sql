@@ -91,6 +91,20 @@ BEGIN
         'quedaron casos de prueba huérfanos';
 END $$;
 
+-- La plantilla de código es opcional y no puede superar los 20 000 caracteres
+DO $$
+DECLARE
+    v_pregunta UUID;
+BEGIN
+    SELECT id_pregunta INTO v_pregunta FROM preguntas LIMIT 1;
+    IF v_pregunta IS NULL THEN
+        RETURN;
+    END IF;
+    INSERT INTO pregunta_lenguajes (id_pregunta, id_lenguaje, plantilla_codigo) VALUES (v_pregunta, 1, repeat('x', 20001));
+    RAISE EXCEPTION 'se aceptó una plantilla de más de 20 000 caracteres';
+EXCEPTION WHEN check_violation THEN NULL;
+END $$;
+
 \echo 'Validaciones del esquema: OK'
 
 ROLLBACK;
